@@ -7,4 +7,11 @@
     <strong class="block font-medium mb-1">Email address:</strong>
     <%= user.email_address %>
   </div>
+
+  <% if user.address %>
+  <div>
+    <strong class="block font-medium mb-1">Address:</strong>
+    <%= [user.address.state, user.address.city, user.address.country, user.address.pincode].join(", ") %>
+  </div>
+  <% end %>
 </div>
