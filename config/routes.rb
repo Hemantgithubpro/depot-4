@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   resources :products
   resource :session
   resources :passwords, param: :token
+  resources :categories, only: %i[ index ]
 
   scope "(:locale)" do
     resources :orders
