@@ -11,7 +11,7 @@ class Category < ApplicationRecord
   # after_destroy :ensure_sub_categories_also_destroyed
 
   def total_products_count
-    products_count + sub_categories.sum(:products_count)
+    products_count + sub_categories.sum(&:products_count)
   end
 
   private
