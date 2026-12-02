@@ -15,6 +15,7 @@ class UsersController < ApplicationController
   end
 
   def line_items
+    redirect_to new_session_path unless Current.user.present?
     @line_items = Current.user.line_items.includes(:product, :order).order(created_at: :desc).paginate(page: params[:page], per_page: LINE_ITEMS_PER_PAGE)
   end
 
