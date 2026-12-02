@@ -1,6 +1,7 @@
 class Product < ApplicationRecord
   has_many :line_items, dependent: :restrict_with_error
   has_many :carts, through: :line_items
+  scope :enabled, -> { where(enabled: true) }
   has_one_attached :image
 
   validates :title, :description, :image, presence: true
@@ -17,6 +18,14 @@ class Product < ApplicationRecord
 
   before_validation :set_default_title
   after_validation :set_default_discount_price
+
+  def self.atleast_one_line_item
+    joins(:line_items).distinct
+  end
+
+  def self.titles_with_line_item
+    atleast_one_line_item.pluck(:title)
+  end
 
   private
 
