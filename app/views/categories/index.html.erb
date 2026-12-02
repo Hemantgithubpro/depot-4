@@ -1,0 +1,22 @@
+<div>
+  <h1 class="font-bold text-4xl">Categories</h1>
+  <p> Categories Count: <%= @categories.size %> </p>
+  <div> <%#= @categories %> </div>
+  <ul>
+  <% @categories.each do |category| %>
+    <li>
+      <br>
+      <div> Category: <%= category.name %> </div>
+      <% if category.sub_categories.any? %>
+        <div> Sub-categories: </div>
+        <ul>
+          <% category.sub_categories.each do |sub_category| %>
+            <li><%= sub_category.name %></li>
+          <% end %>
+        </ul>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+
+</div>
