@@ -1,8 +1,6 @@
 class UsersController < ApplicationController
   layout "myorders", only: %i[ orders line_items ]
 
-  LINE_ITEMS_PER_PAGE = 5
-
   before_action :set_user, only: %i[ show edit update destroy ]
 
   # GET /users or /users.json
