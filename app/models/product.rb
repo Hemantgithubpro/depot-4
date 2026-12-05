@@ -1,11 +1,13 @@
 class Product < ApplicationRecord
+  MAX_IMAGES = 3
+
   has_many :line_items, dependent: :restrict_with_error
   has_many :carts, through: :line_items
   belongs_to :category, counter_cache: true
   scope :enabled, -> { where(enabled: true) }
-  has_one_attached :image
+  has_many_attached :images
 
-  validates :title, :description, :image, presence: true
+  validates :title, :description, :images, presence: true
   validates :title, uniqueness: true
   validate :acceptable_image
   validates :title, length: { minimum: 10 }
@@ -31,11 +33,16 @@ class Product < ApplicationRecord
   private
 
     def acceptable_image
-      return unless image.attached?
+      return unless images.attached?
 
       acceptable_types = [ "image/gif", "image/jpeg", "image/png" ]
-      unless acceptable_types.include?(image.content_type)
-        errors.add(:image, "must be a GIF, JPG or PNG image")
+
+      if images.any? { |image| acceptable_types.exclude?(image.content_type) }
+        errors.add(:images, "must be a GIF, JPG or PNG image")
+      end
+
+      if images.size > MAX_IMAGES
+        errors.add(:images, "at most #{MAX_IMAGES} images allowed")
       end
     end
 

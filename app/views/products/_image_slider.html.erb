@@ -1,0 +1,26 @@
+<% if product.images.attached? %>
+  <div data-controller="slider" class="relative my-5">
+    <div class="overflow-hidden">
+      <div data-slider-target="track" class="flex transition-transform duration-300">
+        <% product.images.each do |image| %>
+          <div data-slider-target="slide" class="w-full shrink-0">
+            <%= image_tag image, alt: product.title, class: "mx-auto max-h-96 w-full object-contain" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <% if product.images.size > 1 %>
+      <button type="button" data-action="slider#previous" aria-label="Previous image"
+              class="absolute left-2 top-1/2 -translate-y-1/2 bg-white">
+        <
+      </button>
+      <button type="button" data-action="slider#next" aria-label="Next image"
+              class="absolute right-2 top-1/2 -translate-y-1/2 bg-white">
+        >
+      </button>
+    <% end %>
+  </div>
+<% else %>
+  <p>No images</p>
+<% end %>
