@@ -59,6 +59,9 @@
           <li><%= link_to 'Orders',   orders_path   %></li>
           <li><%= link_to 'Products', products_path %></li>
           <li><%= link_to 'Users',    users_path    %></li>
+          <% if Current.user&.admin? %>
+            <li><%= link_to 'Reports', admin_reports_path %></li>
+          <% end %>
           <li><%= button_to 'Logout', session_path, method: :delete %></li>
         <% else %>
           <li><%= link_to 'Login', new_session_path %></li>
