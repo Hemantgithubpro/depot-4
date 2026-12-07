@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+  around_action :record_response_time
   before_action :set_i18n_locale_from_params
   before_action :register_page_hit
 
@@ -33,5 +34,17 @@ class ApplicationController < ActionController::Base
     def require_admin
       return if Current.user&.admin?
       redirect_to store_index_path
+    end
+
+    def record_response_time
+      started_at = Time.now
+
+      yield
+
+      ended_at = Time.now
+
+      elapsed_time = ((ended_at - started_at) * 1000).round(2)
+
+      response.headers["x-responded-in"] = "#{elapsed_time}ms"
     end
 end
