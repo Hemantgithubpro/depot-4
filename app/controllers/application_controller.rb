@@ -21,4 +21,10 @@ class ApplicationController < ActionController::Base
         end
       end
     end
+
+  private
+    def require_admin
+      return if Current.user&.admin?
+      redirect_to store_index_path
+    end
 end
