@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
   before_action :set_i18n_locale_from_params
+  before_action :register_page_hit
 
   include Authentication
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
@@ -23,6 +24,12 @@ class ApplicationController < ActionController::Base
     end
 
   private
+    def register_page_hit
+      return unless request.format.html?
+
+      @hit_count = request.get? ? HitCounter.register_hit : HitCounter.current_hits
+    end
+
     def require_admin
       return if Current.user&.admin?
       redirect_to store_index_path
