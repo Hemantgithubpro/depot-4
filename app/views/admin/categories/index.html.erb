@@ -2,9 +2,9 @@
   <h1 class="text-4xl">Categories</h1>
   <p class="mt-2">Total: <%= @categories.size %></p>
 
-  <ul class="list-disc pl-6 mt-4 leading-8">
+  <ul>
     <% @categories.each do |category| %>
-      <li><%= category.name %></li>
+      <li><%= link_to category.name, admin_category_books_path(category) %></li>
     <% end %>
   </ul>
 </div>
