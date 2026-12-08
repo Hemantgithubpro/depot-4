@@ -2,6 +2,7 @@ class ApplicationController < ActionController::Base
   around_action :record_response_time
   before_action :set_i18n_locale_from_params
   before_action :register_page_hit
+  before_action :check_user_inactivity
 
   include Authentication
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
@@ -42,9 +43,16 @@ class ApplicationController < ActionController::Base
       yield
 
       ended_at = Time.now
-
       elapsed_time = ((ended_at - started_at) * 1000).round(2)
-
       response.headers["x-responded-in"] = "#{elapsed_time}ms"
+    end
+
+    def check_user_inactivity
+      if session[:last_activity_at] && (Time.current - session[:last_activity_at]) > 5.minutes
+        reset_session
+        redirect_to new_session_path
+      else
+        session[:last_activity_at] = Time.current
+      end
     end
 end
