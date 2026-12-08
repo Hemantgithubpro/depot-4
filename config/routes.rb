@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   namespace :admin do
     resources :reports
     resources :categories, only: :index
+    get "categories/:id/books", to: "categories#books", constraints: { id: /[0-9]+/ }, as: :category_books
+    get "categories/:id/books", to: redirect("/")
   end
 
   get "up" => "rails/health#show", as: :rails_health_check
