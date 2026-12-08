@@ -48,11 +48,14 @@ class ApplicationController < ActionController::Base
     end
 
     def check_user_inactivity
-      if session[:last_activity_at] && (Time.current - session[:last_activity_at]) > 5.minutes
+      return unless authenticated?
+
+      if session[:last_activity_at] && (Time.current.to_i - session[:last_activity_at].to_i) > 5.minutes
+        terminate_session
         reset_session
         redirect_to new_session_path
       else
-        session[:last_activity_at] = Time.current
+        session[:last_activity_at] = Time.current.to_i
       end
     end
 end
