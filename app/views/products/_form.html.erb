@@ -22,8 +22,15 @@
   </div>
 
   <div class="my-5">
-    <%= form.label :image %>
-    <%= form.file_field :image, accept: "image/*", class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": product.errors[:image].none?, "border-red-400 focus:outline-red-600": product.errors[:image].any?}] %>
+    <%= form.label :images %>
+
+    <% product.images.select(&:persisted?).each do |image| %>
+      <%= form.hidden_field :images, multiple: true, value: image.signed_id %>
+    <% end %>
+
+    <%= form.file_field :images, multiple: true, accept: "image/*", class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": product.errors[:images].none?, "border-red-400 focus:outline-red-600": product.errors[:images].any?}] %>
+
+    <p>Upload 1 to 3 images.</p>
   </div>
 
   <div class="my-5">
@@ -45,6 +52,12 @@
     <%= form.label :permalink %>
     <%= form.textarea :permalink, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": product.errors[:permalink].none?, "border-red-400 focus:outline-red-600": product.errors[:permalink].any?}] %>
   </div>
+
+  <div class="my-5">
+    <%= form.label :category_id %>
+    <%= form.collection_select :category_id, @categories, :id, :dropdown_label, { prompt: "Select One" }, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": product.errors[:category].none?, "border-red-400 focus:outline-red-600": product.errors[:category].any?}] %>
+  </div>
+  <%#syntax form.collection_select(method, collection, value_method, text_method, options = {}, html_options = {} ) %>
 
   <div class="inline">
     <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
