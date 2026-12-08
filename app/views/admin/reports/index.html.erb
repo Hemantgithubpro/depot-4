@@ -1,0 +1,39 @@
+<% content_for :title, "Order Reports" %>
+<div class="w-full">
+  <h1 class="font-bold text-4xl">Order Reports</h1>
+
+  <p>Showing orders from <%= @from_date %> to <%= @to_date %></p>
+
+  <%= form_with url: admin_reports_path, method: :get do |form| %>
+    <div><%= form.label :from, "From" %> <%= form.date_field :from, value: @from_date %></div>
+    <div><%= form.label :to, "To" %> <%= form.date_field :to, value: @to_date %></div>
+    <div><%= form.submit "Filter" %></div>
+    <div><%= link_to "Reset", admin_reports_path %></div>
+  <% end %>
+
+  <div>
+    <table class="min-w-full">
+      <thead>
+        <tr>
+          <th>Order id</th>
+          <th>Order placed date</th>
+          <th>Customer name</th>
+          <th>Email</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td><%= link_to "#{order.id}", order %></td>
+            <td><%= order.created_at %></td>
+            <td><%= order.name %></td>
+            <td><%= order.email %></td>
+            <td><%= number_to_currency(order.total_price) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

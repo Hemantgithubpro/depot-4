@@ -19,6 +19,10 @@ class User < ApplicationRecord
   class Error < StandardError
   end
 
+  def admin?
+    role == "admin"
+  end
+
   private
     def send_user_mail
       UserMailer.welcome(self).deliver_later
