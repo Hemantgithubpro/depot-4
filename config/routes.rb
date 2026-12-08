@@ -12,8 +12,10 @@ Rails.application.routes.draw do
 
   get "users/orders", to: "users#orders", as: :user_orders
   get "users/line_items", to: "users#line_items", as: :user_line_items
+  get "/my-orders", to: "users#orders"
+  get "/my-items", to: "users#line_items"
   resources :users
-  resources :products
+  resources :products, path: "books"
   resource :session
   resources :passwords, param: :token
   resources :categories, only: %i[ index ]
