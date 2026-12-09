@@ -30,6 +30,16 @@ class OrderMailer < ApplicationMailer
     mail to: order.email, subject: "Pragmatic Store Order Shipped"
   end
 
+  def all_orders(user)
+    @user = user
+    @orders = user.orders.includes(line_items: :product)
+    @grand_total = @orders.sum(&:total_price)
+
+    I18n.with_locale(user.preferred_language) do
+      mail to: user.email_address, subject: default_i18n_subject
+    end
+  end
+
   private
 
   def attach_main_image(line_item)
