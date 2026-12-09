@@ -7,6 +7,7 @@ class User < ApplicationRecord
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   has_secure_password
 
+  validates :preferred_language, inclusion: { in: %w[en hi] }
   validates :name, presence: true, uniqueness: true
   validates :email_address, presence: true, uniqueness: true, format: { with: /\A[a-zA-Z0-9]+@[a-zA-Z]+\.[a-zA-Z]+\z/ }
   validates :address, presence: true, on: :create

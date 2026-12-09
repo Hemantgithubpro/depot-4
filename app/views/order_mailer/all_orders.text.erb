@@ -1,0 +1,15 @@
+<%= t(".dear", name: @user.name) %>
+
+<%= t(".intro") %>
+
+<% @orders.each do |order| %>
+<%= t(".order_number", id: order.id) %>
+
+<% order.line_items.each do |line_item| %>
+  <%= line_item.quantity %> x <%= line_item.product.title %> - <%= number_to_currency(line_item.total_price) %>
+<% end %>
+<%= t(".table.order_total") %>: <%= number_to_currency(order.total_price) %>
+
+<% end %>
+<%= t(".grand_total", total: number_to_currency(@grand_total)) %>
+<%= t(".closing") %>
