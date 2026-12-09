@@ -26,6 +26,14 @@
   </div>
 
   <div class="my-5">
+    <%= form.label :preferred_language, "Preferred Language:" %>
+    <%= form.select :preferred_language,
+                    [["English", "en"], ["Hindi", "hi"]],
+                    {},
+                    class: "input-field" %>
+  </div>
+
+  <div class="my-5">
     <%= form.label :password, 'Password:' %>
     <%= form.password_field :password, class: "input-field" %>
   </div>
