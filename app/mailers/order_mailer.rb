@@ -7,6 +7,12 @@ class OrderMailer < ApplicationMailer
   #
   def received(order)
     @order = order
+    @first_image_urls = {}
+
+    order.line_items.includes(product: { images_attachments: :blob }).each do |line_item|
+      attach_main_image(line_item)
+      attach_extra_images(line_item)
+    end
 
     mail to: order.email, subject: "Pragmatic Store Order Confirmation"
   end
@@ -20,5 +26,31 @@ class OrderMailer < ApplicationMailer
     @order = order
 
     mail to: order.email, subject: "Pragmatic Store Order Shipped"
+  end
+
+  private
+
+  def attach_main_image(line_item)
+    image = line_item.product.images.first
+    return unless image
+
+    image_name = image.filename.to_s
+    # image_name = "#{image.id}_#{image.filename}"
+
+    attachments.inline[image_name] = {
+      mime_type: image.content_type,
+      content: image.download
+    }
+
+    @first_image_urls[line_item.id] = attachments.inline[image_name].url
+  end
+
+  def attach_extra_images(line_item)
+    line_item.product.images.drop(1).each do |image|
+      attachments[image.filename.to_s] = {
+        mime_type: image.content_type,
+        content: image.download
+      }
+    end
   end
 end
