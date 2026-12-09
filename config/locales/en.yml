@@ -61,3 +61,24 @@ en:
 
 
   thanks:          "Thank you for your order"
+
+  order_mailer:
+    received:
+      subject: "Pragmatic Store Order Confirmation"
+      heading: "Order Confirmation"
+      dear: "Dear %{name},"
+      thank_you: "Thank you for your recent order from The Pragmatic Store."
+      order_number: "Order #%{id}"
+      placed: "Placed"
+      email: "Email"
+      payment_method: "Payment method"
+      ship_to: "Ship to"
+      items_intro: "You ordered the following items:"
+      table:
+        image: "Image"
+        item: "Item"
+        quantity: "Quantity"
+        unit_price: "Unit price"
+        total_price: "Total price"
+        order_total: "Order total"
+      shipped_notice: "We'll send you a separate e-mail when your order ships."
