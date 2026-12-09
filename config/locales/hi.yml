@@ -36,3 +36,17 @@ hi:
         total_price: "Kul moolya"
         order_total: "Kul order rashi"
       shipped_notice: "Jab aapka order bhej diya jayega, tab hum aapko ek alag email bhejenge."
+    all_orders:
+      subject: "Aapke sabhi orders ka summary"
+      heading: "Aapke Orders"
+      dear: "Dear %{name},"
+      intro: "The Pragmatic Store ke saath aapke sabhi orders ka summary neeche diya gaya hai."
+      order_number: "Order #%{id}"
+      table:
+        item: "Saaman"
+        quantity: "Matra"
+        unit_price: "Ek moolya"
+        total_price: "Kul moolya"
+        order_total: "Kul order rashi"
+      grand_total: "Kul daam: %{total}"
+      closing: "Hamare saath shopping karne ke liye dhanyavaad."

@@ -1,0 +1,38 @@
+<h1><%= t(".heading") %></h1>
+
+<p><%= t(".dear", name: @user.name) %></p>
+<p><%= t(".intro") %></p>
+
+<% @orders.each do |order| %>
+  <h2><%= t(".order_number", id: order.id) %></h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th><%= t(".table.item") %></th>
+        <th><%= t(".table.quantity") %></th>
+        <th><%= t(".table.unit_price") %></th>
+        <th><%= t(".table.total_price") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% order.line_items.each do |line_item| %>
+        <tr>
+          <td><%= line_item.product.title %></td>
+          <td><%= line_item.quantity %></td>
+          <td><%= number_to_currency(line_item.price) %></td>
+          <td><%= number_to_currency(line_item.total_price) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th><%= t(".table.order_total") %></th>
+        <td><strong><%= number_to_currency(order.total_price) %></strong></td>
+      </tr>
+    </tfoot>
+  </table>
+<% end %>
+
+<p><strong><%= t(".grand_total", total: number_to_currency(@grand_total)) %></strong></p>
+<p><%= t(".closing") %></p>
