@@ -1,7 +1,7 @@
 class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :orders
-  has_many :ratings
+  has_many :ratings, dependent: :destroy
   has_many :line_items, through: :orders
   belongs_to :address, optional: true
 
