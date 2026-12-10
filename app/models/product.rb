@@ -3,6 +3,7 @@ class Product < ApplicationRecord
 
   has_many :line_items, dependent: :restrict_with_error
   has_many :carts, through: :line_items
+  has_many :ratings
   belongs_to :category, counter_cache: true
   scope :enabled, -> { where(enabled: true) }
   has_many_attached :images
