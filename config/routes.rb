@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  get "ratings/create"
+  get "ratings/index"
+  get "ratings/show"
   constraints(->(request) { FirefoxConstraint.new.allowed_browser?(request) }) do
     get "admin" => "admin#index"
 
