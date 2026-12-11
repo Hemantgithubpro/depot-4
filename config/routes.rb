@@ -1,7 +1,4 @@
 Rails.application.routes.draw do
-  get "ratings/create"
-  get "ratings/index"
-  get "ratings/show"
   constraints(->(request) { FirefoxConstraint.new.allowed_browser?(request) }) do
     get "admin" => "admin#index"
 
@@ -25,6 +22,7 @@ Rails.application.routes.draw do
     resource :session
     resources :passwords, param: :token
     resources :categories, only: %i[ index ]
+    resources :ratings, only: %i[ create update ]
 
     scope "(:locale)" do
       resources :orders

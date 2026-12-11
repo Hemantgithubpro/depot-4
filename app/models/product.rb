@@ -31,6 +31,12 @@ class Product < ApplicationRecord
     atleast_one_line_item.pluck(:title)
   end
 
+  def average_rating
+    return if ratings.empty?
+
+    ratings.sum(&:rating).to_f / ratings.size
+  end
+
   private
 
     def acceptable_image
