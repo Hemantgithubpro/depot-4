@@ -9,6 +9,7 @@ class ProductsController < ApplicationController
 
   # GET /products/1 or /products/1.json
   def show
+    @rating = Current.user.ratings.find_or_initialize_by(product: @product)
   end
 
   # GET /products/new
