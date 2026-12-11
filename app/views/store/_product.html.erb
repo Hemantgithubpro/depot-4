@@ -6,7 +6,17 @@
     <% end %>
 
     <div>
-      <h2 class="font-bold text-lg mb-3"><%= product.title %></h2>
+      <% average_rating = product.average_rating %>
+      <div class="flex">
+        <h2 class="font-bold text-lg mb-3"><%= product.title %></h2>
+        <% if average_rating %>
+          <span class="text-sm">
+            <%= format("%.1f", average_rating) %> / 5
+          </span>
+        <% else %>
+          <span class="text-sm">No ratings yet</span>
+        <% end %>
+      </div>
 
       <p>
         <%= sanitize(product.description) %>
