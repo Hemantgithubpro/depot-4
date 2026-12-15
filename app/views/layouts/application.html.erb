@@ -24,21 +24,7 @@
   </head>
 
   <body>
-    <header class="bg-green-700 relative">
-      <aside class="absolute top-4 right-4 z-10" data-controller="locale">
-        <%= form_with url: store_index_path, class: 'locale' do %>
-          <%= select_tag 'set_locale',
-            options_for_select(LANGUAGES, I18n.locale.to_s),
-            class: 'bg-green-900 text-white rounded-md px-2 py-1',
-            onchange: 'this.form.submit()' %>
-          <%= submit_tag 'submit',
-            class: 'bg-green-900 text-white rounded-md px-2 py-1',
-            data: {'locale-target' => 'submit'} %>
-        <% end %>
-      </aside>
-      <%= image_tag 'logo.svg', alt: 'The Pragmatic Bookshelf' %>
-      <h1><%= @page_title %></h1>
-    </header>
+    <%= render 'layouts/header' %>
 
     <section class="flex">
       <nav class="bg-green-900 p-6">
@@ -59,6 +45,10 @@
           <li><%= link_to 'Orders',   orders_path   %></li>
           <li><%= link_to 'Products', products_path %></li>
           <li><%= link_to 'Users',    users_path    %></li>
+          <% if Current.user&.admin? %>
+            <li><%= link_to 'Reports', admin_reports_path %></li>
+            <li><%= link_to 'Categories', admin_categories_path %></li>
+          <% end %>
           <li><%= button_to 'Logout', session_path, method: :delete %></li>
         <% else %>
           <li><%= link_to 'Login', new_session_path %></li>
@@ -70,5 +60,7 @@
         <%= yield %>
       </main>
     </section>
+
+    <%= render 'layouts/footer' %>
   </body>
 </html>

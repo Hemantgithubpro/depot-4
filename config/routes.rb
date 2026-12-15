@@ -1,5 +1,11 @@
 Rails.application.routes.draw do
   get "admin" => "admin#index"
+
+  namespace :admin do
+    resources :reports
+    resources :categories, only: :index
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   resources :support_requests, only: %i[ index update ]
