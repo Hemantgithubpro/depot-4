@@ -7,6 +7,10 @@
     <strong class="block font-medium mb-1">Email address:</strong>
     <%= user.email_address %>
   </div>
+  <div>
+    <strong class="block font-medium mb-1">Preferred language:</strong>
+    <%= user.preferred_language == "hi" ? "Hindi" : "English" %>
+  </div>
 
   <% if user.address %>
   <div>

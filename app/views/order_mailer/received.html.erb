@@ -1,0 +1,53 @@
+<h1><%= t(".heading") %></h1>
+
+<p><%= t(".dear", name: @order.name) %></p>
+
+<p><%= t(".thank_you") %></p>
+
+<h2><%= t(".order_number", id: @order.id) %></h2>
+
+<p>
+  <strong><%= t(".email") %>:</strong> <%= @order.email %><br>
+  <strong><%= t(".payment_method") %>:</strong> <%= t("orders.form.pay_types.#{@order.pay_type}", default: @order.pay_type) %>
+</p>
+
+<div>
+  <strong><%= t(".ship_to") %>:</strong>
+  <%= simple_format(@order.address) %>
+</div>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th><%= t(".table.image") %></th>
+      <th><%= t(".table.item") %></th>
+      <th><%= t(".table.quantity") %></th>
+      <th><%= t(".table.unit_price") %></th>
+      <th><%= t(".table.total_price") %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @order.line_items.each do |line_item| %>
+      <tr>
+        <td>
+          <% first_image_url = @first_image_urls[line_item.id] %>
+          <% if first_image_url.present? %>
+            <%= image_tag first_image_url, width: 100 %>
+          <% end %>
+        </td>
+        <td><%= line_item.product.title %></td>
+        <td><%= line_item.quantity %></td>
+        <td><%= number_to_currency(line_item.price) %></td>
+        <td><%= number_to_currency(line_item.total_price) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th colspan="4" align="right"><%= t(".table.order_total") %></th>
+      <td><strong><%= number_to_currency(@order.total_price) %></strong></td>
+    </tr>
+  </tfoot>
+</table>
+
+<p><%= t(".shipped_notice") %></p>

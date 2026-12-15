@@ -89,6 +89,6 @@ class UsersController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def user_params
-      params.expect(user: [ :name, :email_address, :password, :password_confirmation, address_attributes: [ :state, :city, :country, :pincode ] ])
+      params.expect(user: [ :name, :email_address, :password, :password_confirmation, :preferred_language, address_attributes: [ :state, :city, :country, :pincode ] ])
     end
 end

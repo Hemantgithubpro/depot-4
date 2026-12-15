@@ -1,0 +1,52 @@
+hi:
+
+  number:
+    currency:
+      format:
+        unit:      "$"
+        precision: 2
+        separator: "."
+        delimiter: ","
+        format:    "%u%n"
+
+  orders:
+    form:
+      pay_types:
+        "Check":           "Chek"
+        "Credit card":     "Kredit card"
+        "Purchase order":  "Kharid aadesh"
+
+  order_mailer:
+    received:
+      subject: "Pragmatic Store order ki pushti"
+      heading: "Order ki pushti"
+      dear: "Priya %{name},"
+      thank_you: "The Pragmatic Store se aapke haal hi ke order ke liye dhanyavaad."
+      order_number: "Order #%{id}"
+      placed: "Order ka samay"
+      email: "Email"
+      payment_method: "Bhugtan ka tareeka"
+      ship_to: "Delivery ka pata"
+      items_intro: "Aapne nimnalikhit vastuen order ki hain:"
+      table:
+        image: "Chhavi"
+        item: "Vastu"
+        quantity: "Matra"
+        unit_price: "Ikai moolya"
+        total_price: "Kul moolya"
+        order_total: "Kul order rashi"
+      shipped_notice: "Jab aapka order bhej diya jayega, tab hum aapko ek alag email bhejenge."
+    all_orders:
+      subject: "Aapke sabhi orders ka summary"
+      heading: "Aapke Orders"
+      dear: "Dear %{name},"
+      intro: "The Pragmatic Store ke saath aapke sabhi orders ka summary neeche diya gaya hai."
+      order_number: "Order #%{id}"
+      table:
+        item: "Saaman"
+        quantity: "Matra"
+        unit_price: "Ek moolya"
+        total_price: "Kul moolya"
+        order_total: "Kul order rashi"
+      grand_total: "Kul daam: %{total}"
+      closing: "Hamare saath shopping karne ke liye dhanyavaad."
