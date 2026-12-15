@@ -1,0 +1,9 @@
+<h1 class="text-4xl"><%= @category.name %> books</h1>
+<div>
+  <p>Total: <%= @products.size %></p>
+</div>
+<ul>
+  <% @products.each do |product| %>
+    <li><%= link_to product.title, product %></li>
+  <% end %>
+</ul>
