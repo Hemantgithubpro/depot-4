@@ -1,9 +1,10 @@
 class ProductsController < ApplicationController
   before_action :set_product, only: %i[ show edit update destroy ]
+  before_action :load_categories, only: %i[ new create edit update ]
 
   # GET /products or /products.json
   def index
-    @products = Product.all
+    @products = Product.includes(:category)
   end
 
   # GET /products/1 or /products/1.json
@@ -66,8 +67,12 @@ class ProductsController < ApplicationController
       @product = Product.find(params.expect(:id))
     end
 
+    def load_categories
+      @categories = Category.includes(:parent)
+    end
+
     # Only allow a list of trusted parameters through.
     def product_params
-      params.expect(product: [ :title, :description, :image, :price, :enabled, :discount_price, :permalink ])
+      params.expect(product: [ :title, :description, :price, :enabled, :discount_price, :permalink, :category_id, images: [] ])
     end
 end

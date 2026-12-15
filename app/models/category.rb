@@ -14,6 +14,14 @@ class Category < ApplicationRecord
     products_count + sub_categories.sum(&:products_count)
   end
 
+  def dropdown_label
+    if parent.present?
+      "#{parent.name} -> #{name}"
+    else
+      name
+    end
+  end
+
   private
 
   def ensure_one_level_sub_category_nesting

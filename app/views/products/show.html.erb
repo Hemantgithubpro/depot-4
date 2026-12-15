@@ -7,6 +7,8 @@
 
   <h1 class="font-bold text-4xl">Showing product</h1>
 
+  <%= render "image_slider", product: @product %>
+
   <%= render @product %>
 
   <%= link_to "Edit this product", edit_product_path(@product), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>

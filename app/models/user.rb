@@ -2,12 +2,14 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :orders
   has_many :line_items, through: :orders
+  belongs_to :address, optional: true
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   has_secure_password
 
   validates :name, presence: true, uniqueness: true
   validates :email_address, presence: true, uniqueness: true, format: { with: /\A[a-zA-Z0-9]+@[a-zA-Z]+\.[a-zA-Z]+\z/ }
+  validates :address, presence: true, on: :create
 
   before_destroy :ensure_admin_not_destroyed
   before_update :ensure_admin_not_updated
