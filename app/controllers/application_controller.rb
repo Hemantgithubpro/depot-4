@@ -29,7 +29,7 @@ class ApplicationController < ActionController::Base
     def register_page_hit
       return unless request.format.html?
 
-      @hit_count = request.get? ? HitCounter.register_hit : HitCounter.current_hits
+      @hit_count = request.get? ? HitCounter.register_hit(request.path) : HitCounter.current_hits(request.path)
     end
 
     def require_admin

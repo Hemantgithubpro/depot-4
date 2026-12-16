@@ -1,11 +1,13 @@
 class HitCounter < ApplicationRecord
-  def self.register_hit
-    hit_counter = first_or_create!
+  validates :url, presence: true, uniqueness: true
+
+  def self.register_hit(url)
+    hit_counter = find_or_create_by!(url: url)
     hit_counter.increment!(:hits)
     hit_counter.hits
   end
 
-  def self.current_hits
-    first&.hits || 0
+  def self.current_hits(url)
+    find_by(url: url)&.hits || 0
   end
 end
