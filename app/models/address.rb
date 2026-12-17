@@ -1,5 +1,5 @@
 class Address < ApplicationRecord
-  has_many :users
+  belongs_to :user
 
   validates :state, :city, :country, :pincode, presence: true
 end
